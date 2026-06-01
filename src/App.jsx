@@ -1,39 +1,42 @@
-import s from "./App.module.css"
-import { api } from "./constants/api";
-import { useState, useEffects } from "react";
-
-
+import s from './App.module.css'
+import { api } from './constants/api'
+import { useState, useEffect } from 'react'
+import logo from '/logo.png'
 
 function App() {
-  const[data, setData] = useState ([]) 
+  const [data, setData] = useState([])
 
   useEffect(() => {
     api.get(`/character`).then((response) => {
       setData(response.data.results)
-    }).catch((error) =>{
-      consele.error("Deu ruim!!!", error)
+    }).catch((error) => {
+      console.error("Deu ruim!!!", error)
     })
-  
-    return () => {
-      
-    }
   }, [])
   
 
- 
   return (
-
     <>
-    <img src="" alt="" />
-   <div>
-    <h1>inputs vao aq</h1>
-   </div>
-  <main>
+      <img className={s.logo} src={logo} alt="Logo Rick and Morty" />
+      <div>
+        <label>Search name</label>
+        <input type="text" placeholder='Type the name you want'/>
+      </div>
+      <main>
+        {data.map((item, index) => {
+          return(
+            <div>
+              <h2>{item.name}</h2>
+              <h3>{item.species}</h3>
+              {item.status === "Dead" ? "morto" : item.status === "alive" ? "vivo" : }
 
 
-  </main>
+              <img src={item.image} alt="" />
+            </div>
+          )
+        })}
+      </main>
     </>
-
   )
 }
 
